@@ -51,7 +51,7 @@ describe('ProtectedRoute', () => {
 
   it('renders protected children when user is authenticated', () => {
     vi.spyOn(AuthContextModule, 'useAuth').mockReturnValue({
-      user: { id: 'u1', email: 'member@saans.app' },
+      user: { id: 'u1', email: 'member@satark.app' },
       loading: false,
     });
 

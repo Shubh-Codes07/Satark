@@ -3,10 +3,10 @@ export default {
     coverage: {
       exclude: ['src/test/**'],
       thresholds: {
-        lines: 86,
-        statements: 84,
-        functions: 85,
-        branches: 70,
+        lines: 87,
+        statements: 85,
+        functions: 88,
+        branches: 72,
       },
     },
   },

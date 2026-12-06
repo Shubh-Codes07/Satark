@@ -19,10 +19,10 @@ describe('apiFetch', () => {
       json: async () => ({ success: true, data: { ok: true } }),
     });
 
-    const res = await apiFetch('/households');
+    const res = await apiFetch('/checks');
     expect(res).toEqual({ success: true, data: { ok: true } });
     expect(fetchSpy).toHaveBeenCalledWith(
-      expect.stringContaining('/households'),
+      expect.stringContaining('/checks'),
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: 'Bearer jwt-token-123',
@@ -40,11 +40,11 @@ describe('apiFetch', () => {
       ok: false,
       status: 404,
       headers: new Headers({ 'content-type': 'application/json' }),
-      json: async () => ({ error: { message: 'Household not found' } }),
+      json: async () => ({ error: { message: 'Check not found' } }),
     });
 
-    await expect(apiFetch('/households/123')).rejects.toMatchObject({
-      message: 'Household not found',
+    await expect(apiFetch('/checks/123')).rejects.toMatchObject({
+      message: 'Check not found',
       status: 404,
     });
   });

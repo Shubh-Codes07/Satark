@@ -228,8 +228,48 @@ describe('/api/checks API', () => {
     expect(res.body.data.language_note).toMatch(/unavailable/i);
   });
 
-  it('supports GET /api/checks, GET /api/checks/:id (with 400/404), and owner-only DELETE', async () => {
+  it('clamps AI risk_opinion to at most +1 level above engine level', async () => {
     mockAuthUser();
+    mockSupabaseForCreate({ dailyCount: 0 });
+    mockGeminiJson({
+      summary: 'AI thinks this is critical, but engine says low.',
+      scam_type_opinion: 'generic',
+      risk_opinion: 'critical',
+      explanations: [],
+      what_to_do: ['Verify sender.', 'Stay cautious.', 'Report if unsure.'],
+      what_not_to_do: ['Do not share OTP.', 'Do not click unknown links.'],
+    });
+
+    const res = await request(app)
+      .post('/api/checks')
+      .set('Authorization', 'Bearer tok')
+      .send({ text: 'Hello, are we meeting at 5 PM?' });
+
+    expect(res.status).toBe(201);
+    expect(res.body.data.risk_level).toBe('medium');
+  });
+
+  it('supports GET /api/checks pagination, GET /api/checks/:id (with 400/404), and owner-only DELETE', async () => {
+    mockAuthUser();
+
+    const listChain = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      order: vi.fn().mockReturnThis(),
+      range: vi.fn().mockResolvedValue({
+        data: [{ id: CHECK_ID, risk_level: 'high', input_excerpt: 'Masked...' }],
+        error: null,
+        count: 1,
+      }),
+    };
+    vi.spyOn(supabaseAdmin, 'from').mockReturnValueOnce(listChain);
+
+    const listRes = await request(app)
+      .get('/api/checks?limit=10&offset=0')
+      .set('Authorization', 'Bearer tok');
+    expect(listRes.status).toBe(200);
+    expect(listRes.body.data).toHaveLength(1);
+    expect(listRes.body.pagination).toEqual({ limit: 10, offset: 0, total: 1 });
 
     const invalidGet = await request(app)
       .get('/api/checks/not-a-uuid')

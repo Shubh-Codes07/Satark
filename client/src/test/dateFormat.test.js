@@ -15,7 +15,7 @@ describe('dateFormat helpers', () => {
     expect(formatWindowRange('22:00', '01:00')).toBe('10 PM to 1 AM');
   });
 
-  it('formats fetchedAt timestamps in the household timezone', () => {
+  it('formats fetchedAt timestamps in the specified timezone', () => {
     const formatted = formatFetchedAt('2026-11-28T10:30:00Z', 'Asia/Kolkata');
     expect(formatted).not.toBe('Unavailable');
     expect(formatFetchedAt(null)).toBe('Unavailable');

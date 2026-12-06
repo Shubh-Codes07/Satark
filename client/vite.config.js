@@ -30,10 +30,10 @@ export default defineConfig({
     coverage: {
       exclude: ['**/*.module.css', 'src/test/**'],
       thresholds: {
-        lines: 78,
-        statements: 77,
-        functions: 78,
-        branches: 60,
+        lines: 88,
+        statements: 86,
+        functions: 86,
+        branches: 73,
       },
     },
   },
