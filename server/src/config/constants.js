@@ -20,6 +20,16 @@ export const AI_CHECK_RATE_LIMIT = {
   max: 30,
 };
 
+/** Daily maximum scam checks per authenticated user. */
+export const AI_DAILY_USER_CAP = 50;
+
+/** Maximum redacted excerpt length stored in ss_checks. */
+export const MAX_EXCERPT_LENGTH = 500;
+
+/** Pagination bounds for GET /api/checks. */
+export const DEFAULT_HISTORY_LIMIT = 20;
+export const MAX_HISTORY_LIMIT = 50;
+
 /** Gemini structured JSON timeout (15s) before falling back to deterministic catalog. */
 export const AI_REQUEST_TIMEOUT_MS = 15000;
 

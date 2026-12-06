@@ -6,6 +6,7 @@ import { env } from './config/env.js';
 import { GLOBAL_RATE_LIMIT } from './config/constants.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
+import { checksRouter } from './routes/checks.js';
 
 export const app = express();
 
@@ -72,6 +73,9 @@ app.get('/api/health', (_req, res) => {
     uptime: process.uptime(),
   });
 });
+
+// API routes
+app.use('/api/checks', checksRouter);
 
 // 404 handler for undefined routes
 app.use((req, res) => {

@@ -27,6 +27,20 @@ Satark ("alert" in Hindi) helps users identify and assess digital scams—phishi
 
 ---
 
+## API Endpoints
+
+All `/api/checks` endpoints require `Authorization: Bearer <supabase_access_token>` and enforce owner-only access plus a daily cap of 50 checks per user.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Public service health check (`satark-api`) |
+| `POST` | `/api/checks` | Analyze suspicious text and/or URL, redact PII, explain via Gemini (with deterministic fallback), and save to `ss_checks` |
+| `GET` | `/api/checks?limit=20&offset=0` | List paginated check history for the authenticated user |
+| `GET` | `/api/checks/:id` | Fetch a single owned check by UUID |
+| `DELETE` | `/api/checks/:id` | Delete a single owned check by UUID |
+
+---
+
 ## Environment Setup
 
 Copy the example environment files and fill in your credentials:
