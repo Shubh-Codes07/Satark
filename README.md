@@ -17,6 +17,14 @@ Satark ("alert" in Hindi) helps users identify and assess digital scams—phishi
 
 ---
 
+## Features
+
+- **Scam Analyzer (`/check`)**: Paste suspicious SMS, WhatsApp messages, emails, or URLs with fictional example presets, language selection (`en`, `hi`, `kn`), live character count, and client-side PII redaction notice.
+- **Assessment Result (`/check/:id`)**: Accessible 4-level risk banner (`low`, `medium`, `high`, `critical`) with icon + text + `0–100` meter, quoted redacted evidence, plain-text URL findings (never clickable links), ordered prevention steps, India cybercrime reporting (`cybercrime.gov.in` / `1930`), and a "Warn your family" safe summary copy button.
+- **Check History (`/history`)**: Paginated list of past redacted checks with level badges, timestamps, and delete confirmation.
+
+---
+
 ## Architecture & Safety Principles
 
 - **Four Pillars**: **Detect** (analyzer for messages, emails, URLs), **Explain** (quoted evidence & why it looks risky), **Prevent** (clear actionable next steps), **Empower** (public Scam Library & awareness quiz).
