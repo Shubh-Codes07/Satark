@@ -1,0 +1,170 @@
+/* =============================================================
+   Satark Design Tokens
+   Trustworthy security palette with deep navy/indigo primary,
+   clean off-white background, light & dark themes, and a
+   WCAG AA 4-level risk scale (low, medium, high, critical).
+   ============================================================= */
+
+:root {
+  /* ---- Colour — Light theme ---- */
+  --color-bg:            #F8FAFC;
+  --color-bg-alt:        #EFF4FA;
+  --color-surface:       #FFFFFF;
+  --color-surface-hover: #F1F5F9;
+  --color-border:        #CBD5E1;
+
+  --color-primary:       #1E3A8A;
+  --color-primary-hover: #172554;
+  --color-primary-text:  #FFFFFF;
+
+  --color-accent:        #F59E0B;
+  --color-accent-hover:  #D97706;
+  --color-accent-text:   #0F172A;
+
+  --color-text:          #0F172A;
+  --color-text-muted:    #475569;
+
+  --color-success:       #0E7B3F;
+  --color-success-bg:    #E6F5EC;
+  --color-warning:       #8A5300;
+  --color-warning-bg:    #FEF3C7;
+  --color-danger:        #B91C1C;
+  --color-danger-bg:     #FEE2E2;
+
+  /* ---- 4-Level Risk Scale — Light theme (all AA contrast) ---- */
+  --risk-low-fg:         #0B6E3B;
+  --risk-low-bg:         #E6F7ED;
+  --risk-low-border:     #86D9AC;
+
+  --risk-medium-fg:      #8A5300;
+  --risk-medium-bg:      #FEF6DC;
+  --risk-medium-border:  #F3C969;
+
+  --risk-high-fg:        #9A3412;
+  --risk-high-bg:        #FFEDD5;
+  --risk-high-border:    #FDBA74;
+
+  --risk-critical-fg:    #991B1B;
+  --risk-critical-bg:    #FEE2E2;
+  --risk-critical-border:#FCA5A5;
+
+  /* ---- Typography ---- */
+  --font-heading: 'Fraunces', serif;
+  --font-body:    'Inter', sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ---- Spacing ---- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Radius ---- */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
+  --radius-2xl:  1.5rem;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-xs:  0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm:  0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md:  0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --shadow-lg:  0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.06);
+  --shadow-xl:  0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+
+  /* ---- Transitions ---- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-default:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Z-index ---- */
+  --z-dropdown:  10;
+  --z-sticky:    20;
+  --z-overlay:   30;
+  --z-modal:     40;
+  --z-toast:     50;
+
+  /* ---- Layout ---- */
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --bottom-bar-height: 64px;
+  --content-max-width: 1200px;
+}
+
+/* ---- Dark theme ---- */
+[data-theme='dark'] {
+  --color-bg:            #0B1120;
+  --color-bg-alt:        #111A2E;
+  --color-surface:       #162038;
+  --color-surface-hover: #1E2944;
+  --color-border:        #2B3A5C;
+
+  --color-primary:       #60A5FA;
+  --color-primary-hover: #93C5FD;
+  --color-primary-text:  #0B1120;
+
+  --color-accent:        #FBBF24;
+  --color-accent-hover:  #FCD34D;
+  --color-accent-text:   #0B1120;
+
+  --color-text:          #F1F5F9;
+  --color-text-muted:    #94A3B8;
+
+  --color-success:       #4ADE80;
+  --color-success-bg:    #092917;
+  --color-warning:       #FACC15;
+  --color-warning-bg:    #2B2005;
+  --color-danger:        #FB7185;
+  --color-danger-bg:     #310A18;
+
+  /* ---- 4-Level Risk Scale — Dark theme (all AA contrast) ---- */
+  --risk-low-fg:         #4ADE80;
+  --risk-low-bg:         #092917;
+  --risk-low-border:     #166534;
+
+  --risk-medium-fg:      #FACC15;
+  --risk-medium-bg:      #2B2005;
+  --risk-medium-border:  #854D0E;
+
+  --risk-high-fg:        #FB923C;
+  --risk-high-bg:        #2E1605;
+  --risk-high-border:    #9A3412;
+
+  --risk-critical-fg:    #FB7185;
+  --risk-critical-bg:    #310A18;
+  --risk-critical-border:#9F1239;
+
+  --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:  0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg:  0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl:  0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
