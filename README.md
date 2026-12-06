@@ -22,6 +22,8 @@ Satark ("alert" in Hindi) helps users identify and assess digital scams—phishi
 - **Scam Analyzer (`/check`)**: Paste suspicious SMS, WhatsApp messages, emails, or URLs with fictional example presets, language selection (`en`, `hi`, `kn`), live character count, and client-side PII redaction notice.
 - **Assessment Result (`/check/:id`)**: Accessible 4-level risk banner (`low`, `medium`, `high`, `critical`) with icon + text + `0–100` meter, quoted redacted evidence, plain-text URL findings (never clickable links), ordered prevention steps, India cybercrime reporting (`cybercrime.gov.in` / `1930`), and a "Warn your family" safe summary copy button.
 - **Check History (`/history`)**: Paginated list of past redacted checks with level badges, timestamps, and delete confirmation.
+- **Scam Library (`/library`, `/library/:slug`)**: Public, searchable guide to 10 common Indian and global digital scams with red flags, prevention steps, and fictional examples.
+- **Spot-the-Scam Quiz (`/quiz`)**: Public 10-question interactive awareness quiz mixing scam and genuine messages with instant explanations and library links.
 
 ---
 

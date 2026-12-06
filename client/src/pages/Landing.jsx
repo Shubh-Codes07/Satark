@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { SCAM_TYPES } from '@shared/scamTypes';
 import { useAuth } from '../context/AuthContext';
 import { useGuestDemo } from '../hooks/useGuestDemo';
 import { apiFetch } from '../lib/api';
-import { RISK_LEVELS } from '../lib/riskLevels';
+import { getScamTypeIcon } from '../lib/scamLibrary';
 import ThemeToggle from '../components/ThemeToggle/ThemeToggle';
+import HeroShieldScene from '../components/HeroShieldScene/HeroShieldScene';
 import { Button, SkipToContent } from '../components/ui';
 import styles from './Landing.module.css';
 
@@ -15,21 +17,29 @@ const PILLARS = [
     icon: '🔍',
     title: 'Detect',
     desc: 'Paste suspicious SMS, WhatsApp messages, emails, or URLs. Our deterministic engine flags urgency, impersonation, UPI traps, and lookalike links.',
+    to: '/check',
+    linkLabel: 'Open Scam Analyzer →',
   },
   {
     icon: '💡',
     title: 'Explain',
-    desc: 'See exactly why content looks risky—quoting the suspicious phrases and explaining the social-engineering tactic in plain English, Hindi, or Kannada.',
+    desc: 'See exactly why content looks risky—quoting masked evidence and explaining the tactic in English, Hindi, or Kannada.',
+    to: '/check',
+    linkLabel: 'Try an example →',
   },
   {
     icon: '🛡️',
     title: 'Prevent',
     desc: 'Get clear, actionable next steps: what not to click or share, how to verify through official channels, and where to report.',
+    to: '/library',
+    linkLabel: 'View prevention guides →',
   },
   {
-    icon: '📚',
+    icon: '🎯',
     title: 'Empower',
-    desc: 'Explore the public Scam Library of common Indian and global scams and test your instincts with a quick awareness quiz.',
+    desc: 'Explore the public Scam Library of common scams and test your instincts with a 10-question awareness quiz.',
+    to: '/quiz',
+    linkLabel: 'Take the quiz →',
   },
 ];
 
@@ -51,21 +61,23 @@ const HOW_IT_WORKS_STEPS = [
   },
 ];
 
-const RISK_PREVIEW = [
-  RISK_LEVELS.low,
-  RISK_LEVELS.medium,
-  RISK_LEVELS.high,
-  RISK_LEVELS.critical,
+const PRIVACY_POINTS = [
+  'Submitted links are analyzed as text only—Satark never opens, fetches, or visits them.',
+  'Sensitive numbers (OTPs, card numbers, Aadhaar/PAN IDs, phones, emails) are masked before AI analysis.',
+  'Only a short redacted excerpt and the structured result are saved—never your raw message.',
+  'AI can raise a risk level by at most one step for caution, but can NEVER lower the deterministic engine’s risk level.',
 ];
 
 /**
- * Public Satark landing page with demo sign-in, 4 pillars, 3-step overview, and safety note.
+ * Public Satark landing page with hero illustration, 4 pillars, 3-step overview,
+ * privacy guarantees, scam chips, and India reporting footer.
  */
 export default function Landing() {
   const { user } = useAuth();
   const { startDemo, isStartingDemo: isSigningIn } = useGuestDemo();
 
   useEffect(() => {
+    document.title = 'Satark — AI Scam Shield: Think before you click';
     try {
       if (sessionStorage.getItem(HEALTH_PINGED_KEY)) return;
       sessionStorage.setItem(HEALTH_PINGED_KEY, '1');
@@ -164,42 +176,21 @@ export default function Landing() {
                   </Button>
                 )}
 
-                <a href="#how-it-works" className={styles.secondaryAnchor}>
-                  See how it works
-                </a>
+                <Link to="/library" className={styles.secondaryAnchor}>
+                  Browse the Scam Library
+                </Link>
               </div>
             </div>
 
-            <aside className={styles.heroVisualCard} aria-label="Risk level scale overview">
-              <p className={styles.heroVisualTitle}>Clear 4-level risk guidance</p>
-              <ul className={styles.riskScaleList}>
-                {RISK_PREVIEW.map((item) => (
-                  <li
-                    key={item.key}
-                    className={styles.riskScaleItem}
-                    style={{
-                      color: `var(${item.fgVar})`,
-                      backgroundColor: `var(${item.bgVar})`,
-                      borderColor: `var(${item.borderVar})`,
-                    }}
-                  >
-                    <span aria-hidden="true">{item.icon}</span>
-                    <span className={styles.riskScaleLabel}>{item.label}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className={styles.heroVisualCaption}>
-                Every assessment pairs a deterministic signal score with plain-language evidence.
-              </p>
-            </aside>
+            <HeroShieldScene />
           </div>
         </section>
 
-        {/* What Satark does */}
+        {/* Detect. Explain. Prevent. Empower. */}
         <section className={styles.sectionContainer} aria-labelledby="what-it-does-heading">
           <div className={styles.sectionHeader}>
             <h2 id="what-it-does-heading" className={styles.sectionTitle}>
-              Detect, Explain, Prevent, Empower
+              Detect. Explain. Prevent. Empower.
             </h2>
             <p className={styles.sectionSubtitle}>
               Built for everyday digital safety across India and beyond—from UPI and KYC alerts to
@@ -215,6 +206,9 @@ export default function Landing() {
                 </span>
                 <h3 className={styles.featureTitle}>{item.title}</h3>
                 <p className={styles.featureDesc}>{item.desc}</p>
+                <Link to={item.to} className={styles.pillarLink}>
+                  {item.linkLabel}
+                </Link>
               </article>
             ))}
           </div>
@@ -228,11 +222,10 @@ export default function Landing() {
         >
           <div className={styles.sectionHeader}>
             <h2 id="how-it-works-heading" className={styles.sectionTitle}>
-              How Satark works in 3 steps
+              How it works
             </h2>
             <p className={styles.sectionSubtitle}>
-              Privacy-first analysis that never visits submitted links and redacts sensitive details
-              before AI processing.
+              Three calm steps from suspicious message to clear, verified action.
             </p>
           </div>
 
@@ -249,27 +242,54 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Safety & Privacy Note */}
-        <section className={styles.sectionContainer} aria-labelledby="safety-note-heading">
+        {/* Your privacy */}
+        <section className={styles.sectionContainer} aria-labelledby="privacy-heading">
           <aside className={styles.safetyCard}>
-            <h2 id="safety-note-heading" className={styles.safetyTitle}>
-              <span aria-hidden="true">🔒</span> Safety &amp; Privacy Note
+            <h2 id="privacy-heading" className={styles.safetyTitle}>
+              <span aria-hidden="true">🔒</span> Your privacy
             </h2>
-            <p className={styles.safetyText}>
-              Satark provides guidance to help you spot red flags—it is not a guarantee and does not
-              replace reporting cybercrime to authorities. Never click suspicious links, call
-              unverified numbers, or share OTPs/PINs. Satark never fetches or visits submitted URLs
-              on the server, and automatically redacts OTPs, card digits, Aadhaar-like numbers,
-              phone numbers, and email addresses before AI analysis or storage.
-            </p>
+            <ul className={styles.privacyList}>
+              {PRIVACY_POINTS.map((point, idx) => (
+                <li key={idx}>{point}</li>
+              ))}
+            </ul>
           </aside>
+        </section>
+
+        {/* Scams we cover */}
+        <section className={styles.sectionContainer} aria-labelledby="scams-covered-heading">
+          <div className={styles.sectionHeader}>
+            <h2 id="scams-covered-heading" className={styles.sectionTitle}>
+              Scams we cover
+            </h2>
+            <p className={styles.sectionSubtitle}>
+              Explore real-world red flags and prevention steps for common Indian and global scams.
+            </p>
+          </div>
+          <div className={styles.chipsWrap}>
+            {SCAM_TYPES.map((type) => (
+              <Link key={type.slug} to={`/library/${type.slug}`} className={styles.scamChip}>
+                <span aria-hidden="true">{getScamTypeIcon(type.slug)}</span>
+                <span>{type.title}</span>
+              </Link>
+            ))}
+          </div>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerText}>
-            Satark — AI Scam Shield · Google PromptWars × Sphoorthy Hackathon
+            Satark provides educational guidance, not a guarantee. In India, report cyber fraud at{' '}
+            <a
+              href="https://cybercrime.gov.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.footerLink}
+            >
+              cybercrime.gov.in
+            </a>{' '}
+            or call <strong>1930</strong>.
           </div>
 
           <div className={styles.footerLinks}>
@@ -277,7 +297,7 @@ export default function Landing() {
               Scam Library
             </Link>
             <Link to="/quiz" className={styles.footerLink}>
-              Awareness Quiz
+              Quiz
             </Link>
             <Link to="/login" className={styles.footerLink}>
               Sign in

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Landing from '../pages/Landing';
+import HeroShieldScene from '../components/HeroShieldScene/HeroShieldScene';
 import * as AuthContextModule from '../context/AuthContext';
 
 const mockNavigate = vi.fn();
@@ -13,13 +14,13 @@ vi.mock('react-router-dom', async () => {
   };
 });
 
-describe('Satark Landing Page', () => {
+describe('Satark Landing Page & HeroShieldScene', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     mockNavigate.mockReset();
   });
 
-  it('renders the Satark headline, 4 pillars, safety note, Try the demo CTAs, and Sign in link when logged out', () => {
+  it('renders the Satark headline, 4 pillars, privacy section, scam chips, and CTAs', () => {
     const mockSignInGuest = vi.fn().mockResolvedValue({ user: { is_anonymous: true } });
     vi.spyOn(AuthContextModule, 'useAuth').mockReturnValue({
       user: null,
@@ -34,25 +35,41 @@ describe('Satark Landing Page', () => {
       </MemoryRouter>,
     );
 
-    const heading = screen.getByRole('heading', {
-      level: 1,
-      name: /Think before you click\./i,
-    });
-    expect(heading).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Think before you click\./i }),
+    ).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { level: 3, name: 'Detect' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Explain' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Prevent' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Empower' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Your privacy/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Scams we cover/i })).toBeInTheDocument();
 
-    expect(screen.getByRole('heading', { level: 2, name: /Safety & Privacy Note/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Browse the Scam Library/i })).toHaveAttribute(
+      'href',
+      '/library',
+    );
+    expect(screen.getByRole('link', { name: /Take the quiz/i })).toHaveAttribute('href', '/quiz');
+  });
 
-    const demoButtons = screen.getAllByRole('button', { name: /^Try the demo$/i });
-    expect(demoButtons.length).toBeGreaterThanOrEqual(1);
+  it('renders HeroShieldScene with aria-hidden decorative parts, no aria-live, and reduced-motion static path', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockImplementation((query) => ({
+        matches: query.includes('prefers-reduced-motion'),
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    });
 
-    const signInLinks = screen.getAllByRole('link', { name: /^Sign in$/i });
-    expect(signInLinks.length).toBeGreaterThanOrEqual(1);
-    expect(signInLinks[0]).toHaveAttribute('href', '/login');
+    render(<HeroShieldScene />);
+    const region = screen.getByRole('region', {
+      name: /Illustration: Satark shield blocking phishing and scam messages/i,
+    });
+    expect(region).toHaveAttribute('data-reduced-motion', 'true');
+    expect(region).not.toHaveAttribute('aria-live');
   });
 
   it('calls signInAsGuest and navigates to /check when "Try the demo" is clicked', async () => {

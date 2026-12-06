@@ -8,6 +8,7 @@ import Check from '../pages/Check';
 import CheckResult from '../pages/CheckResult';
 import History from '../pages/History';
 import Library from '../pages/Library';
+import LibraryDetail from '../pages/LibraryDetail';
 import Quiz from '../pages/Quiz';
 import * as AuthContextModule from '../context/AuthContext';
 import * as ApiModule from '../lib/api';
@@ -119,6 +120,18 @@ describe('Automated Accessibility (axe) checks', () => {
     const { container } = render(
       <MemoryRouter>
         <Library />
+      </MemoryRouter>,
+    );
+    const results = await axe(container);
+    expect(results.violations).toEqual([]);
+  });
+
+  it('LibraryDetail page has zero axe violations', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/library/kyc-suspension']}>
+        <Routes>
+          <Route path="/library/:slug" element={<LibraryDetail />} />
+        </Routes>
       </MemoryRouter>,
     );
     const results = await axe(container);
