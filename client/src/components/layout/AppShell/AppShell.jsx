@@ -77,6 +77,10 @@ export default function AppShell() {
                   Sign out
                 </Button>
               </div>
+              <Link to="/" className={styles.homeLink}>
+                <span aria-hidden="true">🏠</span>
+                <span>Home</span>
+              </Link>
             </div>
             <ThemeToggle />
           </div>
@@ -104,6 +108,10 @@ export default function AppShell() {
                 >
                   Sign out
                 </Button>
+                <Link to="/" className={styles.homeLink}>
+                  <span aria-hidden="true">🏠</span>
+                  <span>Home</span>
+                </Link>
               </div>
             </div>
           </div>
